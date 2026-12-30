@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelPal - 網頁版 AI 互動夥伴</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="name" id="nameLabel">✦ Piko Lv.1</div>
+      <div class="badge" id="focusBadge">待機中</div>
+    </header>
+
+    <canvas id="petCanvas" width="380" height="220" title="點我摸摸頭！" aria-label="Piko 互動角色畫布"></canvas>
+    <div class="dialog" id="dialog" role="status" aria-live="polite">嗨！今天想一起做點什麼呢？</div>
+
+    <section class="stats" aria-label="角色狀態">
+      <div class="stat-row">
+        <span>飽食</span>
+        <div class="bar-bg"><div class="bar-fill" id="bar-hunger" style="background:var(--peach)"></div></div>
+        <span class="stat-val" id="val-hunger">0%</span>
+      </div>
+      <div class="stat-row">
+        <span>能量</span>
+        <div class="bar-bg"><div class="bar-fill" id="bar-energy" style="background:var(--blue)"></div></div>
+        <span class="stat-val" id="val-energy">0%</span>
+      </div>
+      <div class="stat-row">
+        <span>心情</span>
+        <div class="bar-bg"><div class="bar-fill" id="bar-mood" style="background:var(--pink)"></div></div>
+        <span class="stat-val" id="val-mood">0%</span>
+      </div>
+      <div class="stat-row">
+        <span>親密</span>
+        <div class="bar-bg"><div class="bar-fill" id="bar-affinity" style="background:var(--green)"></div></div>
+        <span class="stat-val" id="val-affinity">0%</span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="feedBtn" style="background:var(--peach)">🍎 餵食</button>
+      <button type="button" id="playBtn" style="background:var(--pink)">🎮 玩耍</button>
+      <button type="button" id="restBtn" style="background:var(--blue)">💤 休息</button>
+    </div>
+
+    <div class="chat">
+      <input type="text" id="chatInput" placeholder="跟 Piko 說句話…" autocomplete="off" />
+      <button type="button" id="chatBtn" style="background:var(--purple); padding:0 16px;">送出</button>
+    </div>
+
+    <section class="focus" aria-label="專注計時">
+      <div class="timer" id="timerLabel">專注計時 25:00</div>
+      <div class="focus-btns">
+        <button type="button" id="focusTestBtn" style="background:#45475a; color:var(--text); padding:6px 10px; font-size:12px;">測試 10s</button>
+        <button type="button" id="focusBtn" style="background:var(--green); padding:6px 10px; font-size:12px;">開始專注</button>
+      </div>
+    </section>
+
+    <p class="hint">點擊角色可摸頭互動 • 進度自動儲存在瀏覽器</p>
+  </main>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
